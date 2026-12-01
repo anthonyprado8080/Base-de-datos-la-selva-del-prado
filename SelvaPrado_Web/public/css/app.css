@@ -1,0 +1,153 @@
+/* La Selva del Prado — estilos de la aplicación (sin dependencias externas) */
+:root {
+    --verde: #21503a;
+    --verde-claro: #e7f0eb;
+    --ambar: #8b5a14;
+    --ambar-claro: #f6eedf;
+    --rojo: #a5322a;
+    --rojo-claro: #f8e6e4;
+    --azul: #2c5d8a;
+    --azul-claro: #e5eef6;
+    --gris: #5f6b66;
+    --borde: #dcdfd9;
+    --fondo: #f6f5f1;
+    --tarjeta: #ffffff;
+    --texto: #1f2a24;
+    --radio: 10px;
+    --sombra: 0 1px 2px rgba(20, 40, 30, .08), 0 2px 8px rgba(20, 40, 30, .05);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0; background: var(--fondo); color: var(--texto);
+    font: 15px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--verde); }
+h1 { font-size: 1.45rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.1rem; margin: 0 0 .75rem; }
+h3 { font-size: .95rem; margin: 0 0 .5rem; color: var(--gris); text-transform: uppercase; letter-spacing: .04em; }
+.sub { color: var(--gris); margin: 0 0 1.25rem; }
+.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+
+/* ---------- Barra superior ---------- */
+.barra {
+    background: var(--verde); color: #fff; position: sticky; top: 0; z-index: 10;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+}
+.barra .interior { display: flex; align-items: center; gap: 1rem; max-width: 1200px; margin: 0 auto; padding: .6rem 1rem; flex-wrap: wrap; }
+.marca { font-weight: 700; color: #fff; text-decoration: none; font-size: 1.05rem; white-space: nowrap; }
+.marca span { color: #e9c98f; }
+.menu { display: flex; gap: .25rem; flex-wrap: wrap; flex: 1; }
+.menu a { color: #e6efe9; text-decoration: none; padding: .35rem .65rem; border-radius: 6px; font-size: .92rem; }
+.menu a:hover, .menu a.activo { background: rgba(255, 255, 255, .14); color: #fff; }
+.usuario { display: flex; align-items: center; gap: .6rem; font-size: .85rem; color: #d7e4dc; }
+.usuario form { margin: 0; }
+.usuario button { background: transparent; border: 1px solid rgba(255, 255, 255, .4); color: #fff; padding: .25rem .6rem; border-radius: 6px; cursor: pointer; font: inherit; }
+
+.contenido { max-width: 1200px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+
+/* ---------- Mensajes ---------- */
+.aviso { padding: .7rem 1rem; border-radius: var(--radio); margin-bottom: 1rem; border: 1px solid; }
+.aviso-ok { background: var(--verde-claro); border-color: #b7d3c3; color: #1b4532; }
+.aviso-error { background: var(--rojo-claro); border-color: #e6b8b3; color: #7c241e; }
+.aviso ul { margin: .25rem 0 0; padding-left: 1.2rem; }
+
+/* ---------- Tarjetas y rejillas ---------- */
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1rem; box-shadow: var(--sombra); margin-bottom: 1rem; }
+.rejilla { display: grid; gap: 1rem; }
+.rejilla-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.rejilla-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+
+/* ---------- Mesas ---------- */
+.mesas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .9rem; }
+.mesa { border-radius: var(--radio); padding: .9rem; border: 2px solid var(--borde); background: var(--tarjeta); box-shadow: var(--sombra); display: flex; flex-direction: column; gap: .35rem; min-height: 150px; }
+.mesa .numero { font-size: 1.9rem; font-weight: 700; line-height: 1; }
+.mesa .detalle { font-size: .82rem; color: var(--gris); }
+.mesa form, .mesa .acciones { margin-top: auto; }
+.mesa-libre { border-color: #b7d3c3; }
+.mesa-ocupada { border-color: #e2c79a; background: #fffaf1; }
+.mesa-por-cobrar { border-color: #9fbfdc; background: #f5f9fd; }
+.mesa-mantenimiento { opacity: .6; background: #f0f0ee; }
+
+/* ---------- Etiquetas de estado ---------- */
+.etiqueta { display: inline-block; padding: .1rem .5rem; border-radius: 99px; font-size: .74rem; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+.etiqueta-libre, .etiqueta-pagado, .etiqueta-emitido, .etiqueta-entregado { background: var(--verde-claro); color: var(--verde); }
+.etiqueta-ocupada, .etiqueta-abierto, .etiqueta-pendiente { background: var(--ambar-claro); color: var(--ambar); }
+.etiqueta-por-cobrar, .etiqueta-cerrado, .etiqueta-en-preparacion, .etiqueta-listo { background: var(--azul-claro); color: var(--azul); }
+.etiqueta-anulado, .etiqueta-mantenimiento { background: #ececec; color: #666; }
+
+/* ---------- Tablas ---------- */
+.tabla-envoltura { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { padding: .5rem .55rem; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: top; }
+th { font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; color: var(--gris); font-weight: 600; background: #fafaf7; }
+tr.anulada td { color: #999; text-decoration: line-through; }
+tfoot td { font-weight: 700; border-bottom: none; }
+
+/* ---------- Formularios ---------- */
+label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: .25rem; }
+input, select, textarea {
+    width: 100%; font: inherit; padding: .55rem .65rem; border: 1px solid #c8ccc5; border-radius: 8px; background: #fff; color: inherit;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid #8fb9a2; border-color: var(--verde); }
+.campo { margin-bottom: .8rem; }
+.fila-campos { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.casilla { display: flex; align-items: center; gap: .4rem; font-weight: 400; }
+.casilla input { width: auto; }
+.en-linea { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.en-linea input, .en-linea select { width: auto; flex: 1; min-width: 90px; }
+
+.boton {
+    display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+    font: inherit; font-weight: 600; padding: .55rem 1rem; border-radius: 8px; border: 1px solid transparent;
+    background: var(--verde); color: #fff; cursor: pointer; text-decoration: none; white-space: nowrap;
+}
+.boton:hover { filter: brightness(1.1); }
+.boton-secundario { background: #fff; color: var(--verde); border-color: #b7c9bd; }
+.boton-ambar { background: var(--ambar); }
+.boton-azul { background: var(--azul); }
+.boton-peligro { background: #fff; color: var(--rojo); border-color: #e1b1ac; }
+.boton-chico { padding: .3rem .6rem; font-size: .82rem; }
+.boton-bloque { width: 100%; }
+details summary { cursor: pointer; color: var(--gris); font-size: .88rem; }
+details[open] summary { margin-bottom: .5rem; }
+
+/* ---------- Indicadores ---------- */
+.kpi { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); padding: .9rem 1rem; box-shadow: var(--sombra); }
+.kpi .valor { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi .nombre { color: var(--gris); font-size: .85rem; }
+.total-grande { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- Cocina ---------- */
+.comanda { display: grid; gap: .7rem; }
+.plato { border-left: 5px solid var(--ambar); background: var(--tarjeta); border-radius: 8px; padding: .7rem .8rem; box-shadow: var(--sombra); display: flex; justify-content: space-between; gap: .75rem; align-items: center; }
+.plato.en-preparacion { border-left-color: var(--azul); }
+.plato.listo { border-left-color: var(--verde); }
+.plato .cantidad { font-size: 1.3rem; font-weight: 700; margin-right: .3rem; }
+.plato .obs { color: var(--rojo); font-size: .88rem; font-weight: 600; }
+.vacio { color: var(--gris); text-align: center; padding: 2rem 1rem; border: 2px dashed var(--borde); border-radius: var(--radio); }
+
+/* ---------- Ingreso ---------- */
+.pantalla-login { min-height: 100vh; display: grid; place-items: center; padding: 1rem;
+    background: linear-gradient(160deg, #21503a 0%, #2f6a4e 55%, #8b5a14 140%); }
+.caja-login { background: #fff; border-radius: 14px; padding: 2rem 1.6rem; width: 100%; max-width: 380px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+.caja-login h1 { color: var(--verde); }
+
+/* ---------- Comprobante imprimible ---------- */
+.ticket { max-width: 420px; margin: 0 auto; background: #fff; padding: 1.25rem; border: 1px solid var(--borde); border-radius: var(--radio); font-size: .92rem; }
+.ticket .centro { text-align: center; }
+.ticket hr { border: none; border-top: 1px dashed #aaa; margin: .7rem 0; }
+
+@media print {
+    .barra, .no-imprimir { display: none !important; }
+    body { background: #fff; }
+    .contenido { padding: 0; }
+    .ticket { border: none; }
+}
+@media (max-width: 640px) {
+    .barra .interior { gap: .5rem; }
+    .menu { order: 3; flex-basis: 100%; overflow-x: auto; flex-wrap: nowrap; }
+    .usuario .nombre-usuario { display: none; }
+    h1 { font-size: 1.25rem; }
+}

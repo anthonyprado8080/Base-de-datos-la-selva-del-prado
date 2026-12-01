@@ -1,0 +1,12 @@
+# Configuración local del editor y de Claude
+.claude/
+
+# Informes de Word (se entregan aparte) y archivos temporales de Office
+*.docx
+~$*
+
+# Variables con contraseñas que genera instalar_en_la_nube.ps1
+SelvaPrado_BD/variables_railway.txt
+
+# Respaldos de la base
+*.backup
